@@ -1,0 +1,29 @@
+# Copy this file to realjarvis.toml (gitignored) and adjust it.
+# API keys are best provided as environment variables instead:
+#   OPENAI_API_KEY=...  ELEVENLABS_API_KEY=...
+# openai_api_key = "sk-..."
+# elevenlabs_api_key = "..."
+
+# Language model (any OpenAI chat model that supports tool calling)
+llm_model = "gpt-5.4-mini"
+max_tool_rounds = 5
+# system_prompt = "You are Jarvis, ..."
+
+# Speech recognition: "openai" (transcription API) or "local-whisper" (pip install .[local-asr])
+asr_backend = "openai"
+transcription_model = "gpt-4o-mini-transcribe"   # or "whisper-1"
+local_whisper_model = "base"
+language = "en"
+
+# Text to speech: "elevenlabs" (paid, best), "gtts" (free, online), "pyttsx3" (offline), "none"
+tts_backend = "elevenlabs"
+elevenlabs_voice_id = "TxGEqnHWrfWFTfGW9XjX"
+elevenlabs_model_id = "eleven_multilingual_v2"
+
+# Microphone: "sounddevice" (default) or "adintool" (Julius adintool on PATH)
+recorder = "sounddevice"
+vad_threshold = 500   # RMS level considered as voice; raise it in a noisy room
+silence_ms = 800      # silence that ends an utterance
+min_speech_ms = 300
+
+show_ui = true

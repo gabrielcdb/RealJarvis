@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realjarvis"
+version = "1.0.0"
+description = "Speech-to-speech AI assistant: Whisper speech recognition, GPT with tool calling and ElevenLabs/gTTS voices"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "gabrielcdb" }]
+requires-python = ">=3.10"
+keywords = ["assistant", "speech-to-speech", "openai", "whisper", "elevenlabs", "tts", "jarvis"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "openai>=1.40",
+    "elevenlabs>=1.0",
+    "gTTS>=2.5",
+    "numpy>=1.26",
+    "pygame-ce>=2.5",
+    "sounddevice>=0.4.6",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+offline-tts = ["pyttsx3>=2.90"]
+local-asr = ["openai-whisper>=20240930"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+realjarvis = "realjarvis.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gabrielcdb/RealJarvis"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra -m 'not hardware'"
+markers = [
+    "hardware: needs a real microphone, speakers or network/API keys (deselected by default)",
+]

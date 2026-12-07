@@ -1,6 +1,32 @@
+# Local configuration and secrets (never commit API keys)
+realjarvis.toml
+.env
+localdir/
 localdir/api_keys.txt
+
+# Generated audio
+*.wav
+*.mp3
 temp.wav
 output.wav
 output.mp3
-localdir/
+
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
